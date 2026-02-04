@@ -28,9 +28,24 @@ return new class extends Migration
 
             $table->date('date_hired');
             $table->date('date_separated')->nullable();
-            $table->enum('employment_status', ['full_time', 'part_time', 'contractual', 'probation'])->default('full_time');
+
+            // Employment classification
+            $table->enum('employment_status', [
+                    'full_time',
+                    'part_time',
+                    'contractual',
+                    'probation'])
+                ->default('full_time');
+
+            // 🔑 History tracking fields
+            $table->date('effective_start');
+            $table->date('effective_end')->nullable();
+            $table->boolean('is_current')->default(true);
 
             $table->timestamps();
+
+            // Optional but very useful for queries
+            $table->index(['employee_profile_id', 'is_current']);
         });
     }
 

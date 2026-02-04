@@ -49,6 +49,16 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notification::class, 'user_id');
     }
+
+    public function isHr(): bool
+    {
+        return in_array($this->role, ['HR', 'HR Consultant']);
+    }
+
+    public function isSupervisor(): bool
+    {
+        return $this->role === 'SUPERVISOR';
+    }
     /**
      * Get the attributes that should be cast.
      *

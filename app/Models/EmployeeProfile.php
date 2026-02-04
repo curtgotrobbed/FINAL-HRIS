@@ -36,9 +36,15 @@ protected $fillable = [
         return $this->hasOne(PersonalDetail::class);
     }
 
-    public function employmentDetail(): HasOne
+    public function employmentDetails(): HasMany
     {
-        return $this->hasOne(EmploymentDetail::class);
+        return $this->hasMany(EmploymentDetail::class, 'employee_profile_id');
+    }
+
+    public function currentEmploymentDetail(): HasOne
+    {
+        return $this->hasOne(EmploymentDetail::class, 'employee_profile_id')
+            ->where('is_current', true);
     }
 
     public function attendance(): HasMany
