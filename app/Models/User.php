@@ -6,6 +6,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -33,6 +35,20 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function hrPersonnel(): HasOne
+    {
+        return $this->hasOne(HRPersonnel::class, 'user_id');
+    }
+
+    public function supervisor(): HasOne
+    {
+        return $this->hasOne(Supervisor::class, 'user_id');
+    }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'user_id');
+    }
     /**
      * Get the attributes that should be cast.
      *
